@@ -1,0 +1,30 @@
+# Windows system/user files
+AppData/
+Contacts/
+Desktop/
+Documents/
+Downloads/
+Favorites/
+Links/
+Music/
+OneDrive/
+Pictures/
+Saved Games/
+Searches/
+Tracing/
+Videos/
+NTUSER.DAT*
+ntuser.*
+.viminfo
+.gitconfig
+.cache/
+.vscode/
+*.xml
+*.reg
+
+# Python/Django
+*.pyc
+__pycache__/
+db.sqlite3
+media/
+.env
