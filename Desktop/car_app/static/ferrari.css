@@ -1,0 +1,69 @@
+/* ferrari.css - app theme */
+
+/* subtle neutral gray background for the whole app */
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+/* Ensure html also paints the background and the page fills the viewport */
+html, body {
+    height: 100%;
+    background: #f2f4f7 !important;
+}
+
+/* Make container backgrounds transparent so they don't force white */
+.container, .container-fluid {
+    background: transparent !important;
+}
+.navbar {
+    background: #D40000 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.navbar-brand img {
+    height: 40px;
+    margin-right: 10px;
+}
+.card {
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(212,0,0,0.08);
+    border: 2px solid #D40000;
+}
+.card-header {
+    background: #D40000 !important;
+    color: #FFD700 !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.btn-primary, .btn-success {
+    background: #D40000 !important;
+    border: none;
+    font-weight: bold;
+}
+.btn-primary:hover, .btn-success:hover {
+    background: #FFD700 !important;
+    color: #D40000 !important;
+}
+.card-title, h1, h2, h3, h4, h5 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    color: #D40000;
+    letter-spacing: 1px;
+}
+.badge.bg-secondary {
+    background: #FFD700 !important;
+    color: #D40000 !important;
+    font-weight: bold;
+}
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #D40000;
+}
+
+/* Ensure Bootstrap's .bg-light doesn't force a white background over our theme */
+.bg-light {
+    background-color: #f2f4f7 !important;
+}
+
+/* If body carries the bg-light utility class, make sure the page background is the desired gray */
+body.bg-light {
+    background: #f2f4f7 !important;
+}

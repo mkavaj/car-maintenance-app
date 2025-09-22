@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Garage{% endblock %}
+
+{% block content %}
+<div class="main-fit-screen d-flex flex-column justify-content-between align-items-center" style="min-height:100vh; padding:0; margin:0;">
+    <div class="text-center" style="margin-top:2vh; margin-bottom:2vh;">
+        <h1 class="mb-2" style="color:#D40000;font-family:'Impact','Arial Black',sans-serif;font-size:3rem;">WELCOME TO PITSTOP!</h1>
+        <p class="mb-3" style="color:#FFD700;font-weight:bold;letter-spacing:2px;font-size:1.5rem;">YOUR DIGITAL GARAGE - ALWAYS READY</p>
+        <div class="d-grid gap-3 col-8 mx-auto" style="max-width:500px;">
+            <a href="{% url 'add_car' %}" class="btn pitstop-btn w-100">Add a Car</a>
+            <a href="{% url 'car_list' %}" class="btn pitstop-btn w-100">View Your Cars</a>
+        </div>
+    </div>
+    <div class="w-100" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+        <div class="car-slider-wrapper mb-2" style="height:18vh; max-width:100vw; overflow:hidden;">
+            <div class="car-slider scroll-right-loop" style="height:100%; width:100%;">
+                <div class="car-slider-track" style="height:100%; display:flex;">
+                    <!-- Duplicate images for seamless loop -->
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                </div>
+            </div>
+        </div>
+        <div class="car-slider-wrapper" style="height:18vh; max-width:100vw; overflow:hidden;">
+            <div class="car-slider scroll-left-loop" style="height:100%; width:100%;">
+                <div class="car-slider-track" style="height:100%; display:flex;">
+                    <!-- Duplicate images for seamless loop -->
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car5.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car4.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car3.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car2.jpg" alt="Car" class="car-slide-img">
+                    <img src="/static/car1.jpg" alt="Car" class="car-slide-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+.car-slide-img {
+    height: 14vh;
+    width: auto;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: transform 0.2s;
+    margin-right: 24px;
+    max-width: 18vw;
+}
+.car-slide-img:last-child {
+    margin-right: 0;
+}
+.car-slide-img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(212,0,0,0.18);
+}
+.car-slider-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+.car-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.car-slider-track {
+    display: flex;
+    width: max-content;
+}
+.scroll-right-loop .car-slider-track {
+    animation: scrollRightLoop 20s linear infinite;
+    flex-direction: row-reverse;
+}
+@keyframes scrollRightLoop {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+.scroll-left-loop .car-slider-track {
+    animation: scrollLeftLoop 20s linear infinite;
+}
+@keyframes scrollLeftLoop {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.pitstop-btn {
+    background: #D40000;
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0.5rem 0;
+    border: none;
+    transition: background 0.2s, color 0.2s;
+}
+.pitstop-btn:hover, .pitstop-btn:focus {
+    background: #FFD700;
+    color: #D40000;
+}
+</style>
+{% endblock %}

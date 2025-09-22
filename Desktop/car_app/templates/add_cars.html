@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Car{% endblock %}
+
+{% block content %}
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg" style="max-width: 500px; width: 100%; border:2px solid #D40000;">
+        <div class="card-header bg-primary text-white text-center" style="background:#D40000 !important;color:#FFD700 !important;">
+            <img src="/static/pitstop_logo.png" alt="Logo" style="height:40px;">
+            <h2 class="mb-0" style="font-family:'Impact','Arial Black',sans-serif;">Add a New Car</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <div class="d-flex flex-column">
+                            {{ form.make.label_tag }}
+                            {{ form.make }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex flex-column">
+                            {{ form.model.label_tag }}
+                            {{ form.model }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-2 mt-3">
+                    <div class="col-md-6">
+                        <div class="d-flex flex-column">
+                            {{ form.year.label_tag }}
+                            {{ form.year }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex flex-column">
+                            {{ form.photo.label_tag }}
+                            {{ form.photo }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-2 mt-3">
+                    <div class="col-md-6">
+                        <div class="d-flex flex-column">
+                            {{ form.mileage.label_tag }}
+                            {{ form.mileage }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex flex-column">
+                            {{ form.current_tire_type.label_tag }}
+                            {{ form.current_tire_type }}
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 mt-3" style="background:#FFD700;color:#D40000;font-weight:bold;">Add Car</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

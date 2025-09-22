@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}My Garage{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-center" style="color:#D40000;font-family:'Impact','Arial Black',sans-serif;">Your Car Collection</h1>
+{% if cars %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for car in cars %}
+    <div class="col">
+        <div class="card h-100 shadow ferrari-card" style="background:#fff;border:2px solid #D40000;">
+            <!-- per-car notifications (rendered below) -->
+            {% if car.notifications %}
+            <div class="p-2">
+                {% for note in car.notifications %}
+                <div class="alert alert-warning text-center mb-2" style="background:#FFD700;color:#D40000;font-weight:bold;">
+                    {{ note }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="d-flex justify-content-center align-items-center pt-3">
+                <img src="/static/pitstop_logo.png" alt="Logo" style="height:40px;">
+            </div>
+            {% if car.photo and car.photo.url %}
+            <img src="{{ car.photo.url }}" class="card-img-top" alt="{{ car.make }} {{ car.model }}" style="height: 200px; object-fit: cover; border-bottom:2px solid #FFD700;">
+            {% else %}
+            <div class="card-img-top d-flex align-items-center justify-content-center bg-secondary text-white" style="height: 200px;">
+                <span style="font-size: 3rem;">🚗</span>
+            </div>
+            {% endif %}
+            <div class="card-body text-center">
+                <h5 class="card-title" style="color:#D40000;font-family:'Impact','Arial Black',sans-serif;">{{ car.make }} {{ car.model }}</h5>
+                <p class="card-text" style="color:#FFD700;font-weight:bold;">Year: {{ car.year }}</p>
+                {% if car.id %}
+                <a href="{% url 'car_detail' car.id %}" class="btn btn-primary" style="background:#D40000;border:none;font-weight:bold;">View Details</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="d-flex justify-content-center align-items-center" style="height: 300px;">
+    <div class="alert alert-info text-center" style="background:#FFD700;color:#D40000;font-weight:bold; font-size:1.5rem;">No cars found. Add your first car!</div>
+</div>
+{% endif %}
+
+<!-- Toast container for notifications -->
+<div id="notification-toasts" style="position:fixed;bottom:24px;right:24px;z-index:9999;">
+    {% for n in all_notifications %}
+    <div class="toast show mb-2" role="alert" aria-live="assertive" aria-atomic="true" style="min-width:300px;background:#FFD700;color:#D40000;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+        <div class="d-flex justify-content-between align-items-center p-2">
+            <div>
+                <span style="font-size:1.1rem;">{{ n.car.make }} {{ n.car.model }}:</span>
+                <span>{{ n.message }}</span>
+            </div>
+            <button type="button" class="btn-close ms-2" data-bs-dismiss="toast" aria-label="Close" style="filter:invert(1);"></button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<script>
+// Dismiss toast on X click, but reappear on reload
+setTimeout(function() {
+    document.querySelectorAll('.toast .btn-close').forEach(function(btn) {
+        btn.onclick = function() {
+            btn.closest('.toast').style.display = 'none';
+        };
+    });
+}, 100);
+</script>
+{% endblock %}
